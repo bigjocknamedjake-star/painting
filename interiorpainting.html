@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Painting & Exterior Design</title>
+<meta name="description" content="Premium painting and exterior design services with meticulous prep, durable finishes, and guided color selection.">
+<style>
+  :root{
+    --bg-1:#0b0c10; --bg-2:#171821;
+    --glass:rgba(255,255,255,0.06);
+    --stroke:rgba(255,255,255,0.10);
+    --text-1:#f5f6fa; --text-2:#c6cadd;
+    --accent-1:#6ae3ff; --accent-2:#8a7aff; --accent-3:#7fe6b7;
+    --radius-xl:20px; --radius-lg:14px; --radius-sm:10px;
+    --shadow-1:0 12px 48px rgba(0,0,0,0.35);
+    --container:1200px;
+    --speed-1:600ms cubic-bezier(.19,1,.22,1);
+    --speed-2:900ms cubic-bezier(.16,.84,.44,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box }
+  html,body{ height:100% }
+  body{
+    margin:0; color:var(--text-1);
+    font-family: ui-sans-serif, system-ui, "Segoe UI", Inter, Roboto, Arial;
+    background: radial-gradient(60vmax 60vmax at 20% -10%, rgba(106,227,255,0.12), transparent 55%),
+                radial-gradient(55vmax 55vmax at 80% 0%, rgba(138,122,255,0.10), transparent 60%),
+                linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    overflow-x:hidden; scroll-behavior:smooth;
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background: linear-gradient(180deg, rgba(20,22,28,0.75), rgba(20,22,28,0.45));
+    backdrop-filter: blur(14px);
+    border-bottom:1px solid var(--stroke);
+  }
+  .nav{
+    max-width:var(--container); margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px }
+  .brand .dot{ width:10px; height:10px; border-radius:50%;
+    background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+    box-shadow:0 0 20px rgba(106,227,255,0.5);
+  }
+  nav a{
+    color:var(--text-2); text-decoration:none;
+    padding:10px 14px; border-radius:999px;
+    transition: background var(--speed-1), color var(--speed-1);
+  }
+  nav a:hover{ color:var(--text-1); background:rgba(255,255,255,0.08) }
+
+  section{ padding:96px 20px }
+  .wrap{ max-width:var(--container); margin:0 auto }
+  .glass{
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    border:1px solid var(--stroke);
+    border-radius:var(--radius-xl);
+    box-shadow:var(--shadow-1);
+  }
+
+  h1,h2,h3{ margin:0 0 10px; line-height:1.15 }
+  p{ margin:0 0 12px; color:var(--text-2) }
+  .eyebrow{
+    display:inline-flex; gap:10px; align-items:center;
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-2);
+    padding:8px 12px; border:1px solid var(--stroke); border-radius:999px;
+    background:rgba(255,255,255,0.05); margin-bottom:12px;
+  }
+  .cta{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:12px 18px; border-radius:12px; text-decoration:none; color:#081016; font-weight:700;
+    background:linear-gradient(135deg,var(--accent-3),var(--accent-1));
+    border:1px solid var(--stroke);
+    transition: transform var(--speed-1), filter var(--speed-1);
+  }
+  .cta:hover{ transform:translateY(-2px); filter:brightness(1.05) }
+
+  /* Hero */
+  #hero{ padding-top:120px; padding-bottom:110px }
+  .hero-inner{
+    display:grid; gap:24px; grid-template-columns:1.2fr .8fr; align-items:stretch;
+  }
+  @media (max-width: 960px){ .hero-inner{ grid-template-columns:1fr } }
+  .hero-copy{ padding:36px }
+  .hero-copy h1{ font-size:clamp(32px,6vw,54px) }
+  .hero-copy p.lg{ font-size:clamp(16px,2.5vw,18px) }
+  .hero-panel{
+    min-height:320px; position:relative; overflow:hidden;
+    background:
+      conic-gradient(from 180deg at 50% 50%, rgba(106,227,255,0.12), rgba(138,122,255,0.10), rgba(127,230,183,0.10), rgba(255,199,114,0.10), rgba(106,227,255,0.12));
+  }
+  .hero-panel::after{
+    content:""; position:absolute; inset:24px; border-radius:14px;
+    border:1px dashed rgba(255,255,255,0.18);
+  }
+
+  /* Grid helpers */
+  .grid{ display:grid; gap:20px }
+  .two{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .three{ grid-template-columns:repeat(3,minmax(0,1fr)) }
+  @media (max-width: 960px){ .two,.three{ grid-template-columns:1fr } }
+
+  /* Cards */
+  .card{
+    padding:22px; border:1px solid var(--stroke); border-radius:var(--radius-lg);
+    background:rgba(255,255,255,0.05);
+    transition: transform var(--speed-1), background var(--speed-1);
+  }
+  .card:hover{ transform:translateY(-4px); background:rgba(255,255,255,0.07) }
+  .tag{
+    display:inline-block; font-size:12px; color:var(--text-2);
+    padding:6px 10px; border:1px solid var(--stroke); border-radius:999px; margin:0 8px 8px 0;
+    background:rgba(255,255,255,0.04);
+  }
+
+  /* Swatches */
+  .swatches{ display:flex; gap:14px; overflow-x:auto; padding:4px 2px }
+  .swatch{
+    flex:0 0 140px; height:120px; border-radius:12px; position:relative; overflow:hidden;
+    border:1px solid var(--stroke); background:var(--bg);
+    box-shadow:0 8px 24px rgba(0,0,0,0.25);
+  }
+  .swatch .label{
+    position:absolute; left:10px; right:10px; bottom:10px;
+    display:flex; justify-content:space-between; font-size:12px; color:#fff;
+    text-shadow:0 2px 6px rgba(0,0,0,0.4);
+  }
+  .swatch::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(120deg,rgba(255,255,255,0.5),transparent 60%);
+    transform:translateX(-100%); transition: transform 900ms ease;
+  }
+  .swatch:hover::after{ transform:translateX(100%) }
+
+  /* Timeline */
+  .timeline{ display:grid; gap:16px; grid-template-columns:repeat(4,1fr) }
+  @media (max-width:1100px){ .timeline{ grid-template-columns:repeat(2,1fr) } }
+  @media (max-width:640px){ .timeline{ grid-template-columns:1fr } }
+  .step{
+    padding:20px; border:1px solid var(--stroke); border-radius:var(--radius-lg);
+    background:rgba(255,255,255,0.05); position:relative;
+  }
+  .step .num{
+    width:32px; height:32px; border-radius:8px; display:grid; place-items:center; font-weight:700;
+    background:linear-gradient(135deg,var(--accent-1),var(--accent-2)); color:#081016;
+    box-shadow:0 8px 24px rgba(106,227,255,0.35); margin-bottom:10px;
+  }
+
+  /* Reviews */
+  .reviews{ display:grid; gap:20px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  @media (max-width: 960px){ .reviews{ grid-template-columns:1fr } }
+  .quote{
+    padding:20px; border:1px solid var(--stroke); border-radius:var(--radius-lg);
+    background:rgba(255,255,255,0.05); min-height:140px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .stars{ color:#ffd86b; letter-spacing:2px }
+
+  /* Form */
+  form{ display:grid; gap:14px }
+  .row{ display:grid; grid-template-columns:1fr 1fr; gap:14px }
+  @media (max-width: 720px){ .row{ grid-template-columns:1fr } }
+  label{ font-size:14px; color:var(--text-2) }
+  input,select,textarea{
+    width:100%; color:var(--text-1);
+    background:rgba(255,255,255,0.05); border:1px solid var(--stroke);
+    border-radius:12px; padding:12px 14px; outline:none;
+    transition: border var(--speed-1), box-shadow var(--speed-1), background var(--speed-1);
+  }
+  input:focus,select:focus,textarea:focus{
+    border-color:rgba(106,227,255,0.6);
+    box-shadow:0 0 0 6px rgba(106,227,255,0.12);
+    background:rgba(255,255,255,0.07);
+  }
+  textarea{ min-height:120px; resize:vertical }
+  .submit{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:14px 16px; border-radius:12px; border:1px solid var(--stroke);
+    color:#081016; font-weight:700; background:linear-gradient(135deg,var(--accent-3),var(--accent-1));
+    cursor:pointer; transition: transform var(--speed-1), filter var(--speed-1);
+  }
+  .submit:hover{ transform:translateY(-1px); filter:brightness(1.05) }
+
+  /* Footer */
+  footer{
+    padding:40px 20px; color:var(--text-2);
+    border-top:1px solid var(--stroke);
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  }
+
+  /* Progressive enhancement for motion:
+     Default: visible. If JS adds .js, we animate .reveal */
+  .reveal{ opacity:1; transform:none }
+  .js .reveal{ opacity:0; transform:translateY(16px); transition: opacity var(--speed-2), transform var(--speed-2) }
+  .js .reveal.in{ opacity:1; transform:none }
+</style>
+<script>
+  // Mark document as JS-enabled for progressive enhancement (content stays visible if JS is off)
+  document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span>Painting & Exterior Design</span></div>
+    <nav aria-label="Primary">
+      <a href="#hero">Home</a>
+      <a href="#services">Services</a>
+      <a href="#palette">Palette</a>
+      <a href="#process">Process</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 1) Hero -->
+<section id="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-inner glass reveal">
+      <div class="hero-copy">
+        <div class="eyebrow">Exterior excellence • Interior precision</div>
+        <h1 id="hero-title">Premium painting & exterior design, crafted to last</h1>
+        <p class="lg">Meticulous prep, durable coatings, and design‑led color strategy. We elevate curb appeal and interior atmosphere without compromise.</p>
+        <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap">
+          <a class="cta" href="#contact">Get a detailed quote →</a>
+          <a class="cta" href="#services" style="background:linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.10)); color:var(--text-1)">Explore services</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2) Services -->
+<section id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="glass" style="padding:28px">
+      <div class="eyebrow">What we do</div>
+      <h2 id="services-title">Comprehensive painting and exterior upgrades</h2>
+      <p>Technical rigor meets design intent. Every surface is assessed, prepped, and finished for longevity and visual harmony.</p>
+      <div class="grid three" style="margin-top:18px">
+        <div class="card reveal">
+          <h3>Exterior repaint & protection</h3>
+          <p>Pressure wash, repair, prime, and apply weather‑resistant coatings for stucco, brick, fiber cement, and timber.</p>
+          <div><span class="tag">Weatherproof</span><span class="tag">Priming</span><span class="tag">Sealants</span></div>
+        </div>
+        <div class="card reveal">
+          <h3>Interior painting</h3>
+          <p>Low‑VOC paints, crisp lines, and durable finishes for high‑traffic spaces, kitchens, and feature walls.</p>
+          <div><span class="tag">Low‑VOC</span><span class="tag">Washable</span><span class="tag">Feature walls</span></div>
+        </div>
+        <div class="card reveal">
+          <h3>Color & finish consultation</h3>
+          <p>Palette planning with sheen mapping to harmonize light, texture, and architecture—no guesswork.</p>
+          <div><span class="tag">Sheen map</span><span class="tag">Natural light</span><span class="tag">Curb appeal</span></div>
+        </div>
+        <div class="card reveal">
+          <h3>Wood care & staining</h3>
+          <p>Decks, pergolas, and doors refinished with UV‑stable stains and protective topcoats.</p>
+          <div><span class="tag">UV stable</span><span class="tag">Oil/Water‑based</span><span class="tag">Refinishing</span></div>
+        </div>
+        <div class="card reveal">
+          <h3>Roof & fence coatings</h3>
+          <p>Specialized coatings to extend lifespan, resist heat, and maintain uniform color over time.</p>
+          <div><span class="tag">Thermal</span><span class="tag">Anti‑fade</span><span class="tag">Sealers</span></div>
+        </div>
+        <div class="card reveal">
+          <h3>Minor repairs & prep</h3>
+          <p>Crack filling, caulking, sanding, and priming—because the finish is only as strong as the base.</p>
+          <div><span class="tag">Patching</span><span class="tag">Caulking</span><span class="tag">Primers</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3) Palette & finishes -->
+<section id="palette" aria-labelledby="palette-title">
+  <div class="wrap">
+    <div class="glass" style="padding:28px">
+      <div class="eyebrow">Color, sheen, texture</div>
+      <h2 id="palette-title">Curated palettes and finish options</h2>
+      <p>Image‑free, live color chips. Replace or add shades to match your brand and environment.</p>
+      <div class="swatches" style="margin-top:16px">
+        <div class="swatch" style="--bg:linear-gradient(180deg,#0e0f13,#2b303a)"><div class="label"><span>Charcoal</span><span>Flat</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(180deg,#1a2a3a,#4c6f91)"><div class="label"><span>Harbor Blue</span><span>Eggshell</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(180deg,#a07d5a,#e6c199)"><div class="label"><span>Warm Sand</span><span>Satin</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(180deg,#5a7e69,#a9d3bd)"><div class="label"><span>Garden Sage</span><span>Satin</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(180deg,#782a2a,#cc5d5d)"><div class="label"><span>Oxide Red</span><span>Semi‑gloss</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(180deg,#c9cbd1,#ffffff)"><div class="label"><span>Soft White</span><span>Gloss</span></div></div>
+        <div class="swatch" style="--bg:conic-gradient(from 0deg,#3b4959,#6e7f95,#3b4959)"><div class="label"><span>Slate Mix</span><span>Metallic</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(135deg,#2f243a,#6e4b86)"><div class="label"><span>Mulberry</span><span>Eggshell</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(180deg,#334d2c,#7aa866)"><div class="label"><span>Olive Field</span><span>Matte</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(180deg,#2d2e35,#8a7aff)"><div class="label"><span>Accent Violet</span><span>High‑gloss</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(180deg,#644c1f,#cfa65c)"><div class="label"><span>Bronzed Ochre</span><span>Satin</span></div></div>
+        <div class="swatch" style="--bg:linear-gradient(180deg,#14363a,#6ae3ff)"><div class="label"><span>Fresh Teal</span><span>Semi‑gloss</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4) Process -->
+<section id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="glass" style="padding:28px">
+      <div class="eyebrow">How we work</div>
+      <h2 id="process-title">A clean, durable, design‑led workflow</h2>
+      <p>Transparent steps keep timelines, quality, and budget in control—no surprises.</p>
+      <div class="timeline" style="margin-top:16px">
+        <div class="step reveal">
+          <div class="num">1</div>
+          <h3>Consult & estimate</h3>
+          <p>We assess surfaces, discuss goals, and provide a detailed scope with line‑item pricing.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">2</div>
+          <h3>Prep & repairs</h3>
+          <p>Wash, sand, fill, caulk, mask, and prime—creating a stable foundation for lasting results.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">3</div>
+          <h3>Paint & protect</h3>
+          <p>Apply specified coats and sealants with attention to edges, coverage, and uniform sheen.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">4</div>
+          <h3>Final walkthrough</h3>
+          <p>Joint inspection, touch‑ups, cleanup, and care instructions. We stand behind the finish.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5) Reviews -->
+<section id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="glass" style="padding:28px">
+      <div class="eyebrow">Client feedback</div>
+      <h2 id="reviews-title">Reviews that speak to craft and care</h2>
+      <div class="reviews" style="margin-top:16px">
+        <div class="quote reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>Impeccable prep and a flawless exterior finish. The color guidance transformed our curb appeal.</p>
+          <p style="color:var(--text-2)">Exterior repaint • Residential</p>
+        </div>
+        <div class="quote reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>Crisp lines, zero mess, and durable paint in high‑traffic rooms. Still looks fresh months later.</p>
+          <p style="color:var(--text-2)">Interior refresh • Living spaces</p>
+        </div>
+        <div class="quote reveal">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>They explained each step and delivered on time. Our deck stain has held up beautifully.</p>
+          <p style="color:var(--text-2)">Deck staining • Wood care</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6) Contact -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="glass" style="padding:28px">
+      <div class="eyebrow">Start your project</div>
+      <h2 id="contact-title">Request a detailed quote</h2>
+      <p>Share a few details and we’ll follow up with a clear scope, timeline, and finish recommendations.</p>
+      <form>
+        <div class="row">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Full name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" placeholder="+ country code">
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" placeholder="Your city">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="project">Project type</label>
+            <select id="project" name="project">
+              <option>Exterior repaint</option>
+              <option>Interior painting</option>
+              <option>Wood staining & care</option>
+              <option>Roof/fence coating</option>
+              <option>Consultation only</option>
+            </select>
+          </div>
+          <div>
+            <label for="property">Property type</label>
+            <select id="property" name="property">
+              <option>Residential</option>
+              <option>Commercial</option>
+              <option>Multi‑unit</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="message">Project details</label>
+          <textarea id="message" name="message" placeholder="Surface condition, timeline, preferred colors/finishes, and any constraints."></textarea>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:4px">
+          <button class="submit" type="submit">Request quote</button>
+          <span style="color:var(--text-2)">Typical response within 1 business day.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid two">
+      <div>
+        <div class="brand"><span class="dot" aria-hidden="true"></span><span>Painting & Exterior Design</span></div>
+        <p style="margin-top:8px">Licensed • Insured • Low‑VOC options • Workmanship you can trust</p>
+      </div>
+      <div style="text-align:right">
+        <a href="#hero" class="cta">Back to top ↑</a>
+      </div>
+    </div>
+    <p style="margin-top:18px; font-size:12px">© All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal (enhancement only)
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  }, {threshold:0.14}) : null;
+  if(io){
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  }
+</script>
+</body>
+</html>
